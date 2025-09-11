@@ -178,3 +178,25 @@ O sistema permite gerar relatórios de livros (agrupados por autor) e seus relac
 - Visualização em tela
 - Exportação em **PDF** usando `barryvdh/laravel-dompdf`
 - Exportação em **Excel** usando `maatwebsite/excel`
+
+---
+
+![image](https://github.com/user-attachments/assets/8d1d9781-e4be-4b9d-a643-452f2c9e6043)
+
+
+![image](https://github.com/user-attachments/assets/fb0fc7aa-533b-4ca6-ae4e-f1a1aa3b8280)
+
+
+![image](https://github.com/user-attachments/assets/91e6a2df-f0a9-4dc0-8c8f-d2411c7cc317)
+
+
+![image](https://github.com/user-attachments/assets/de12cd25-4a74-4f0d-82fe-83d7208eead7)
+
+
+![image](https://github.com/user-attachments/assets/9dae89c6-2fc5-449d-9733-ea2d96fa32aa)
+
+
+![image](https://github.com/user-attachments/assets/b8ba185e-47ef-419e-9042-f6620584b489)
+
+
+![image](https://github.com/user-attachments/assets/dbc7c3df-bfcd-4b3e-9e84-bd7291e28dff)
