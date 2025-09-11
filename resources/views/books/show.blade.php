@@ -25,7 +25,7 @@
 
         @if ($book->subjects?->isNotEmpty())
             <div class="mt-4">
-                <h2 class="text-lg font-semibold mb-2">Autores</h2>
+                <h2 class="text-lg font-semibold mb-2">Assuntos</h2>
 
                 <ul class="list-disc list-inside">
                     @foreach ($book->subjects as $subject)
