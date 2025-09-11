@@ -1,61 +1,180 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📚 Projeto de Biblioteca - Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este projeto foi desenvolvido como parte de um desafio técnico, com foco em **Laravel**, **TDD** e boas práticas de desenvolvimento.  
+O sistema gerencia **Livros (Books)**, **Autores (Authors)** e **Assuntos (Subjects)**, incluindo relacionamentos entre eles.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Funcionalidades
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- CRUD completo para:
+    - Livros
+    - Autores
+    - Assuntos
+- Relacionamentos **N:N** entre:
+    - Livros ↔ Autores
+    - Livros ↔ Assuntos
+- Validações utilizando **DTOs** (`laravel-data`).
+- Testes automatizados com **PHPUnit** seguindo abordagem **TDD**.
+- **Seeders** para popular a base de dados com exemplos prontos.
+- Layouts em **Blade + TailwindCSS**.
+- Relatórios do sistema podem ser:
+    - **Visualizados em tela**
+    - **Exportados em PDF** (via **barryvdh/laravel-dompdf**)
+    - **Exportados em Excel** (via **maatwebsite/excel**)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Tecnologias Utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **PHP 8.2**
+- **Laravel 12**
+- **MySQL**
+- **Laravel Data (DTOs)**
+- **TailwindCSS**
+- **PHPUnit** (Testes)
+- **barryvdh/laravel-dompdf** (Exportação PDF)
+- **maatwebsite/excel** (Exportação Excel)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📂 Estrutura Principal
 
-## Laravel Sponsors
+```
+app/
+ ├── Actions/
+ │    ├── Author/
+ │    │    ├── CreateOrUpdateAuthorAction
+ │    │    └── DeleteAuthorAction
+ │    ├── Book/
+ │    │    ├── CreateOrUpdateBookAction
+ │    │    └── DeleteBookAction
+ │    ├── Subject/
+ │    │    ├── CreateOrUpdateSubjectAction
+ │    │    └── DeleteSubjectAction
+ ├── DTOs/
+ │    ├── AuthorDTO.php
+ │    ├── SubjectDTO.php
+ │    └── BookDTO.php
+ ├── Exports/
+ │    ├── ReportExcelExport.php
+ ├── Http/Controllers/
+ │    ├── AuthorController.php
+ │    ├── SubjectController.php
+ │    ├── BookController.php
+ │    └── ReportController.php
+ ├── Models/
+ │    ├── Author.php
+ │    ├── Subject.php
+ │    ├── Book.php
+ └──    └── Report.php
+ 
+ 
+ resources/views/
+ ├── authors/
+ │    ├── create.blade.php
+ │    ├── edit.blade.php
+ │    ├── index.blade.php
+ │    └── show.blade.php
+ ├── books/
+ │    ├── create.blade.php
+ │    ├── edit.blade.php
+ │    ├── index.blade.php
+ │    └── show.blade.php
+ ├── subjects/
+ │    ├── create.blade.php
+ │    ├── edit.blade.php
+ │    ├── index.blade.php
+ │    └── show.blade.php
+ ├── reports/
+ │    ├── books.blade.php
+ │    └── books_pdf.blade.php
+ ├── layouts/
+ ├──  └── app.blade.php
+ └── home.blade.php
+      
+      
+database/
+ ├── factories/
+ │    ├── AuthorFactory.php  
+ │    ├── BookFactory.php  
+ │    └── SubjectFactory.php  
+ ├── migrations/
+ └── seeders/
+      ├── AuthorSeeder.php
+      ├── SubjectSeeder.php
+      ├── BookSeeder.php
+      └── DatabaseSeeder.php
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## ⚙️ Como Executar o Projeto
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/seu-usuario/nome-do-repo.git
+cd nome-do-repo
+```
 
-## Contributing
+### 2. Instalar dependências
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configurar o ambiente
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+Edite o arquivo `.env` para configurar o banco de dados.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Rodar as migrations e seeders
+```bash
+php artisan migrate --seed
+```
 
-## Security Vulnerabilities
+As **seeders** irão criar uma base de dados inicial com livros, autores, assuntos e seus relacionamentos.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Rodar o servidor
+```bash
+php artisan serve
+```
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## ✅ Testes
+
+Os testes foram escritos com **PHPUnit** e podem ser executados via:
+
+```bash
+php artisan test
+```
+
+Incluem:
+
+- Testes de **CRUD** para Authors, Subjects e Books.
+- Testes de **validação** com base nos DTOs.
+- Testes de **relacionamentos** (muitos-para-muitos).
+- Testes de **edição e remoção** de Books com relacionamentos.
+
+---
+
+## 📊 Base de Dados de Exemplo (Seeders)
+
+As seeders criam automaticamente:
+
+- **Autores**: 15 autores com nomes randômicos.
+- **Assuntos**: 15 assuntos com descrições randômicas.
+- **Livros**: 15 livros com dados randômicos e associados a múltiplos autores e múltiplos assuntos.
+
+---
+
+## 📑 Relatórios
+
+O sistema permite gerar relatórios de livros (agrupados por autor) e seus relacionamentos:
+
+- Visualização em tela
+- Exportação em **PDF** usando `barryvdh/laravel-dompdf`
+- Exportação em **Excel** usando `maatwebsite/excel`
